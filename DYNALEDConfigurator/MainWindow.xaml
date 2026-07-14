@@ -1,0 +1,202 @@
+﻿<Window x:Class="DYNALEDConfigurator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:DYNALEDConfigurator.Controls"
+        Title="DYNALED Configurator"
+        Width="1280"
+        Height="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#202124">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="220"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= HEADER ================= -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="28"
+                FontWeight="Bold"
+                Foreground="White"
+                Text="DYNALED Configurator"/>
+
+            <ComboBox
+                x:Name="ComPortBox"
+                Grid.Column="1"
+                Margin="10,0"/>
+
+            <Button
+                x:Name="ConnectButton"
+                Grid.Column="2"
+                Content="Connect"/>
+
+        </Grid>
+
+        <!-- ================= PREVIEW ================= -->
+
+        <Border
+            Grid.Row="1"
+            CornerRadius="10"
+            Background="#2D2D30"
+            Padding="15">
+
+            <controls:LedPreview
+                x:Name="Preview"/>
+
+        </Border>
+
+        <!-- ================= MAIN ================= -->
+
+        <Grid Grid.Row="2" Margin="0,15,0,0">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="430"/>
+
+                <ColumnDefinition Width="250"/>
+
+                <ColumnDefinition Width="*"/>
+
+            </Grid.ColumnDefinitions>
+
+            <!-- ===================================================== -->
+            <!-- CONFIGURATION -->
+            <!-- ===================================================== -->
+
+            <GroupBox
+                Header="Configuration"
+                Foreground="White"
+                Margin="0,0,10,0">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel Margin="8">
+
+                        <controls:ParameterCard
+                            Title="Brightness"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="255"/>
+
+                        <controls:ParameterCard
+                            Title="Idle Brightness"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="90"/>
+
+                        <controls:ParameterCard
+                            Title="Animation Speed"
+                            Minimum="1"
+                            Maximum="50"
+                            Value="10"/>
+
+                        <controls:ParameterCard
+                            Title="Startup Speed"
+                            Minimum="1"
+                            Maximum="50"
+                            Value="25"/>
+
+                        <controls:ParameterCard
+                            Title="Blink Size"
+                            Minimum="1"
+                            Maximum="20"
+                            Value="15"/>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </GroupBox>
+
+            <!-- ===================================================== -->
+            <!-- TESTS -->
+            <!-- ===================================================== -->
+
+            <GroupBox
+                Grid.Column="1"
+                Header="Tests"
+                Foreground="White"
+                Margin="0,0,10,0">
+
+                <UniformGrid
+                    Rows="6"
+                    Margin="10">
+
+                    <Button Content="Brake" Margin="5"/>
+
+                    <Button Content="Reverse" Margin="5"/>
+
+                    <Button Content="Left" Margin="5"/>
+
+                    <Button Content="Right" Margin="5"/>
+
+                    <Button Content="Startup" Margin="5"/>
+
+                    <Button Content="Stop" Margin="5"/>
+
+                </UniformGrid>
+
+            </GroupBox>
+
+            <!-- ===================================================== -->
+            <!-- DEVICE -->
+            <!-- ===================================================== -->
+
+            <GroupBox
+                Grid.Column="2"
+                Header="Device"
+                Foreground="White">
+
+                <StackPanel Margin="15">
+
+                    <TextBlock
+                        Foreground="White"
+                        FontSize="16"
+                        Text="Device : Not Connected"/>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        Foreground="White"
+                        FontSize="16"
+                        Text="Firmware : -"/>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        Foreground="White"
+                        FontSize="16"
+                        Text="Hardware : -"/>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        Foreground="White"
+                        FontSize="16"
+                        Text="Protocol : -"/>
+
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        Foreground="White"
+                        FontSize="16"
+                        Text="LED Count : -"/>
+
+                </StackPanel>
+
+            </GroupBox>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
